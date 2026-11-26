@@ -55,6 +55,13 @@ class Button extends Model implements JsonSerializable
 
     public function getIcon(): ?string
     {
+        // Templates can swap the provider's icon for their own markup, such as the output of `svg()`
+        $icon = $this->getRenderOptions()['icon'] ?? null;
+
+        if ($icon !== null) {
+            return (string)$icon;
+        }
+
         return $this->getProvider()->getIcon();
     }
 
