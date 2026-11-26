@@ -43,7 +43,7 @@ The provider’s brand colour as a hex value, or `null` when it has none.
 
 **Type:** `string|null`
 
-The provider’s icon as SVG markup, or `null` when it has none.
+The markup passed in the `icon` render option, or the provider’s icon as SVG markup when none was passed. Returns `null` when the provider has no icon and no `icon` option was passed.
 :::
 
 ::: reference

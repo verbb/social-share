@@ -64,6 +64,29 @@ And through render options, we can apply our own attributes on each HTML element
 
 Of course, you can add more than just classes, any HTML attribute goes!
 
+### Custom Icons
+Each button shows its provider's SVG icon. To use your own icon instead, such as a set drawn to match the rest of your site, pass its markup in the `icon` render option. Craft's `svg()` function reads an SVG file and returns its markup, so you can point it at a file in your site's web root.
+
+```twig
+{{ craft.socialShare.renderButton('facebook', {
+    url: 'https://www.facebook.com/craftcms',
+    icon: svg('@webroot/icons/facebook.svg'),
+}) }}
+```
+
+The button renders as normal, with your SVG in the icon wrapper in place of the Facebook icon. When you use theming, give your SVG `fill="currentColor"` so it follows the theme's `iconColor` and `iconHoverColor`, as the built-in icons do.
+
+The `icon` option accepts any markup, so an image tag works when your icon is a PNG or a hosted file.
+
+```twig
+{{ craft.socialShare.renderButton('facebook', {
+    url: 'https://www.facebook.com/craftcms',
+    icon: '<img src="/icons/facebook.png" alt="">',
+}) }}
+```
+
+The option also sets the button's `icon` property, so a button from `getButton()` or `getShareButton()` returns your icon when you write its markup yourself.
+
 ## Theming
 When rendering a button, you'll need to use the render options to add classes to HTML elements to style it. Or, you'll need to use manually render your own button.
 
