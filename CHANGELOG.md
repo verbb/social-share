@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.0.19 - 2026-11-29
 
 ### Added
 - Added the `icon` render option to buttons and share buttons, for replacing the provider's icon with your own markup. ([#2](https://github.com/verbb/social-share/issues/2))
