@@ -7,7 +7,6 @@ use verbb\socialshare\base\OAuthProvider;
 use Craft;
 use craft\web\Controller;
 
-use yii\web\BadRequestHttpException;
 use yii\web\HttpException;
 use yii\web\Response;
 
@@ -57,16 +56,8 @@ class ProvidersController extends Controller
 
         $request = Craft::$app->getRequest();
 
-        $handle = $request->getRequiredBodyParam('handle');
-        $settings = $request->getBodyParam('settings', []);
-
-        if (!is_string($handle) || $handle === '') {
-            throw new BadRequestHttpException('Provider handle must be a non-empty string.');
-        }
-
-        if (!is_array($settings)) {
-            throw new BadRequestHttpException('Provider settings must be an array.');
-        }
+        $handle = $request->getParam('handle');
+        $settings = $request->getParam('settings');
 
         $provider = SocialShare::$plugin->getProviders()->getProviderByHandle($handle);
 
@@ -74,8 +65,6 @@ class ProvidersController extends Controller
             throw new HttpException(404);
         }
 
-        // A provider's settings contract is also the persistence allowlist for custom providers.
-        $settings = array_intersect_key($settings, array_flip($provider->settingsAttributes()));
         $provider->setAttributes($settings, false);
 
         if (!SocialShare::$plugin->getProviders()->saveProvider($provider)) {
