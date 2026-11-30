@@ -65,9 +65,9 @@
 - Fixed a moderate-severity resource consumption vulnerability.
 - Fixed an information disclosure vulnerability.
 - Fixed a source credential exposure vulnerability.
-- Fixed authorization and request assignment for provider management.
+- Fixed authorization and request assignment for provider management. ([GHSA-2wpf-qvw6-47gq](https://github.com/verbb/social-share/security/advisories/GHSA-2wpf-qvw6-47gq))
 - Fixed OAuth callback transaction validation.
-- Fixed authorization for connecting and disconnecting OAuth providers.
+- Fixed authorization for connecting and disconnecting OAuth providers. ([GHSA-2wpf-qvw6-47gq](https://github.com/verbb/social-share/security/advisories/GHSA-2wpf-qvw6-47gq))
 - Fixed OAuth callback redirects being evaluated as Twig templates.
 
 ### Removed
