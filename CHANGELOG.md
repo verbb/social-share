@@ -3,7 +3,7 @@
 ## 1.0.12 - 2026-11-30
 
 ### Fixed
-- Fixed a high-severity authorization bypass vulnerability.
+- Fixed a high-severity authorization bypass vulnerability. ([GHSA-2wpf-qvw6-47gq](https://github.com/verbb/social-share/security/advisories/GHSA-2wpf-qvw6-47gq))
 
 ## 1.0.11 - 2026-11-29
 
