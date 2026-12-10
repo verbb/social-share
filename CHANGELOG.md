@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Added the option to set the Instagram provider’s Graph API version with `config.graphApiVersion` in `config/social-share.php`.
+
+### Changed
+- Facebook share counts now use Meta’s Graph API v26.0, instead of Meta’s oldest supported version.
+
 ## 2.0.19 - 2026-11-29
 
 ### Added

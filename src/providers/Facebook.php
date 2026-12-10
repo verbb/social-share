@@ -44,6 +44,10 @@ class Facebook extends Provider
 
     private const APP_ACCESS_TOKEN_CACHE_DURATION = 3600;
 
+    // Unversioned Graph API calls are served by Meta's oldest supported version, which changes underneath us.
+    // Match the version the Instagram provider uses.
+    private const GRAPH_API_VERSION = 'v26.0';
+
 
     // Properties
     // =========================================================================
@@ -146,7 +150,7 @@ class Facebook extends Provider
                 hash('sha256', $clientId . "\0" . $clientSecret),
             ];
             $accessToken = Craft::$app->getCache()->getOrSet($accessTokenCacheKey, function() use ($client, $clientId, $clientSecret): string {
-                $response = $client->request('GET', 'https://graph.facebook.com/oauth/access_token', [
+                $response = $client->request('GET', 'https://graph.facebook.com/' . self::GRAPH_API_VERSION . '/oauth/access_token', [
                     'query' => [
                         'client_id' => $clientId,
                         'client_secret' => $clientSecret,
@@ -163,7 +167,7 @@ class Facebook extends Provider
                 return $accessToken;
             }, self::APP_ACCESS_TOKEN_CACHE_DURATION);
 
-            $response = $client->get('https://graph.facebook.com', [
+            $response = $client->get('https://graph.facebook.com/' . self::GRAPH_API_VERSION . '/', [
                 'query' => [
                     'id' => $url,
                     'fields' => 'engagement',

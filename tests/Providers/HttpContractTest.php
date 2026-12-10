@@ -150,7 +150,7 @@ it('reuses a cached Facebook app token across share count requests', function():
     expect($provider->getSharesCount('https://example.test/one'))->toBe(9)
         ->and($provider->getSharesCount('https://example.test/two'))->toBe(6)
         ->and(HttpFake::$requests)->toHaveCount(3)
-        ->and((string)HttpFake::$requests[0]->getUri())->toContain('/oauth/access_token')
-        ->and((string)HttpFake::$requests[1]->getUri())->toContain('graph.facebook.com')
-        ->and((string)HttpFake::$requests[2]->getUri())->toContain('graph.facebook.com');
+        ->and((string)HttpFake::$requests[0]->getUri())->toStartWith('https://graph.facebook.com/v26.0/oauth/access_token')
+        ->and((string)HttpFake::$requests[1]->getUri())->toStartWith('https://graph.facebook.com/v26.0/?')
+        ->and((string)HttpFake::$requests[2]->getUri())->toStartWith('https://graph.facebook.com/v26.0/?');
 });
