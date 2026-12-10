@@ -8,6 +8,12 @@
 ### Changed
 - Facebook share counts now use Meta’s Graph API v26.0, instead of Meta’s oldest supported version.
 
+### Fixed
+- Fixed the Yammer share button linking to Yummly.
+
+### Deprecated
+- Deprecated the Koo, Pocket, Skype and Yammer share buttons, as those services have shut down or no longer accept shared links. They’re no longer returned by `craft.socialShare.getShareButtonProviders()`, and rendering one by its handle outputs a button without a link and logs a deprecation warning.
+
 ## 2.0.19 - 2026-11-29
 
 ### Added

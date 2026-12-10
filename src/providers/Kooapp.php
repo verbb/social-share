@@ -3,7 +3,7 @@ namespace verbb\socialshare\providers;
 
 use verbb\socialshare\base\Provider;
 
-use craft\helpers\UrlHelper;
+use Craft;
 
 class Kooapp extends Provider
 {
@@ -12,7 +12,9 @@ class Kooapp extends Provider
 
     public static function supportsShareButton(): bool
     {
-        return true;
+        // Koo shut down in July 2024. Leave it out of the share button providers, so templates that loop through them stop
+        // showing it. Rendering it by handle still works, so existing templates don't break.
+        return false;
     }
 
 
@@ -27,9 +29,9 @@ class Kooapp extends Provider
 
     public function getShareUrl(string $url, ?string $text = null, array $params = []): ?string
     {
-        return UrlHelper::urlWithParams('https://www.kooapp.com/create', array_filter(array_merge([
-            'link' => $url,
-            'title' => $text,
-        ], $params)));
+        // There's nothing left to share to, so the button renders without a link.
+        Craft::$app->getDeprecator()->log('social-share.provider.kooapp', 'The `kooapp` Social Share provider is deprecated, because Koo has shut down. Its share button no longer links anywhere, so remove it from your templates.');
+
+        return null;
     }
 }

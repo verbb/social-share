@@ -22,7 +22,6 @@ The following providers support share buttons:
 - Kakao
 - Kik
 - KindleIt
-- Kooapp
 - Line
 - LinkedIn
 - LiveJournal
@@ -36,13 +35,11 @@ The following providers support share buttons:
 - Outlook.com
 - Parler
 - Pinterest
-- Pocket
 - PrintProvider
 - Qzone
 - Reddit
 - Refind
 - Renren
-- Skype
 - Sms
 - Surfingbird
 - Telegram
@@ -56,7 +53,6 @@ The following providers support share buttons:
 - Wordpress
 - X (Twitter)
 - Xing
-- Yammer
 - Yummly
 
 :::tip

@@ -3,7 +3,7 @@ namespace verbb\socialshare\providers;
 
 use verbb\socialshare\base\Provider;
 
-use craft\helpers\UrlHelper;
+use Craft;
 
 class Yammer extends Provider
 {
@@ -12,7 +12,10 @@ class Yammer extends Provider
 
     public static function supportsShareButton(): bool
     {
-        return true;
+        // Yammer is now Viva Engage, and Microsoft no longer supports sharing a link to it (this used to link to
+        // Yummly by mistake). Leave it out of the share button providers, so templates that loop through them stop
+        // showing it. Rendering it by handle still works, so existing templates don't break.
+        return false;
     }
 
 
@@ -27,10 +30,9 @@ class Yammer extends Provider
 
     public function getShareUrl(string $url, ?string $text = null, array $params = []): ?string
     {
-        return UrlHelper::urlWithParams('https://www.yummly.com/urb/verify', array_filter(array_merge([
-            'url' => $url,
-            'title' => $text,
-            'yumtype' => 'button',
-        ], $params)));
+        // There's nothing left to share to, so the button renders without a link.
+        Craft::$app->getDeprecator()->log('social-share.provider.yammer', 'The `yammer` Social Share provider is deprecated, because Microsoft no longer supports sharing links to Yammer (now Viva Engage). Its share button no longer links anywhere, so remove it from your templates.');
+
+        return null;
     }
 }
