@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.1.0 - 2026-12-11
 
 ### Added
 - Added the option to set the Instagram provider’s Graph API version with `config.graphApiVersion` in `config/social-share.php`.

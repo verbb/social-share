@@ -2,7 +2,7 @@
     "name": "verbb/social-share",
     "description": "A Craft CMS plugin for social profile and sharing links, icons and counts.",
     "type": "craft-plugin",
-    "version": "2.0.19",
+    "version": "2.1.0",
     "keywords": [
         "craft",
         "cms",
