@@ -122,7 +122,7 @@ class Button extends Model implements JsonSerializable
         $labelAttributes['data'] = $labelAttributes['data'] ?? [];
         $labelWrapperAttributes['data'] = $labelWrapperAttributes['data'] ?? [];
         $contentAttributes['data'] = $contentAttributes['data'] ?? [];
-        $buttonAttributes['style'] = $buttonAttributes['style'] ?? [];
+        $buttonAttributes['style'] = Html::explodeStyle($buttonAttributes['style'] ?? []);
 
         // Attributes can define their own tag to use
         $buttonTag = ArrayHelper::remove($buttonAttributes, 'tag', 'a');

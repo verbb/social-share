@@ -4,6 +4,7 @@
 
 ### Fixed
 - Fixed the GraphQL `params` argument for share buttons losing the name of each parameter. Give each one as `name=value`, such as `via=verbb`.
+- Fixed an error when rendering a button with a `style` string in `buttonAttributes`.
 
 ## 2.1.1 - 2026-12-19
 
