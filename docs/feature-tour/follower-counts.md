@@ -40,12 +40,13 @@ You'll also want to fetch the counts for the social media platform. You can do s
 {{ craft.socialShare.getFollowers('facebook', 'craftcms') }}
 ```
 
-This should return the total number of followers for `craftcms` (e.g. `2K`).
+This should return the number of likes on the `craftcms` page (e.g. `2K`), which Social Share uses as the follower count for Facebook.
 
 As each platform is different, use the guide below for the value passed as the second parameter:
 
 - Facebook: page ID or username, such as `craftcms`.
 - Pinterest: username, such as `craftcms`.
+- Steam: group name from the group's URL, such as `mygroup` for `steamcommunity.com/groups/mygroup`. The count is the number of members in the group.
 - YouTube: handle, such as `@craftcms`, or channel ID, such as `UC45X_OuS3I2Kq7ILkS5A1uw`.
 
 Dribbble and Instagram return the follower count for the connected account. Their `account` argument is required, but its value doesn't select another account.
@@ -70,5 +71,7 @@ By default, Social Share will convert the raw number (e.g. `54624`) to a "friend
 }) }}
 
 {# Would render... #}
-87372
+87300
 ```
+
+Facebook, YouTube and Vkontakte can give Social Share an already shortened number, such as `87.3K`, so their counts may be rounded even when `friendlyCount` is off.

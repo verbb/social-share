@@ -11,3 +11,19 @@ Instagram follower counts come from an Instagram professional account connected 
 7. Complete the authorisation using the Meta account that manages the linked Facebook Page.
 
 Social Share requests the connected account's Pages and uses the first Page with a linked Instagram business account. Calls to `craft.socialShare.getFollowers('instagram', account)` return that Instagram account's follower count. The `account` argument is required but doesn't select another account.
+
+## Graph API Version
+
+Social Share uses v26.0 of Meta's Graph API for Instagram. To use a different version, set `graphApiVersion` in `config/social-share.php`.
+
+```php
+return [
+    'providers' => [
+        'instagram' => [
+            'config' => [
+                'graphApiVersion' => 'v26.0',
+            ],
+        ],
+    ],
+];
+```

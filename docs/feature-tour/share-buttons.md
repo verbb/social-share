@@ -41,6 +41,7 @@ The following providers support share buttons:
 - Refind
 - Renren
 - Sms
+- Snapchat
 - Surfingbird
 - Telegram
 - TencentQQ
@@ -49,6 +50,8 @@ The following providers support share buttons:
 - Tumblr
 - Viber
 - Vkontakte
+- WeChat
+- Weibo
 - WhatsApp
 - Wordpress
 - X (Twitter)
@@ -91,26 +94,33 @@ This produces a Facebook icon that opens the provider’s share prompt in a popu
 
 When the `url` option is omitted, Social Share uses the matched element's canonical URL, or the current site's configured base URL and request path for routes that are not elements. Request query parameters and Craft preview tokens are not included. Sites without an absolute configured base URL should always pass `url` explicitly.
 
+### Print Button
+The `print` handle renders a button that opens the browser's print dialog for the current page, instead of linking to a provider.
+
+```twig
+{{ craft.socialShare.renderShareButton('print') }}
+```
+
 ### Render Options
 You can also pass in options to control rendering. Read further on [Rendering Buttons](docs:template-guides/rendering-buttons).
 
-For Share Buttons, you can also pass in additional parameters to add to the share URL for the provider. For example, most providers allow you to add text alongside the URL to be shared. Pinterest and some other provideers also allows you to set an image to be posted alongside the link and text.
+For Share Buttons, you can also pass in additional parameters to add to the share URL for the provider. For example, many providers allow you to add text alongside the URL to be shared. Pinterest also allows you to set an image to be posted alongside the link and text. Providers whose share links don't accept text, such as Facebook, ignore the `text` option.
 
-So to review, the URL to share something on Facebook would be:
+So to review, the URL to share something on Pinterest would be:
 
 ```twig
-https://www.facebook.com/sharer/sharer.php?u=https%3A//my-site.test/my-url
+https://pinterest.com/pin/create/button?url=https%3A//my-site.test/my-url
 ```
 
 You can add additional query parameters to that URL with the following:
 
 ```twig
-{{ craft.socialShare.renderShareButton('facebook', {
+{{ craft.socialShare.renderShareButton('pinterest', {
     url: entry.url,
     text: entry.title,
 
-    params: {    
-        image: entry.featuredImage.one.url,
+    params: {
+        media: entry.featuredImage.one().url,
     },
 }) }}
 ```
@@ -118,7 +128,7 @@ You can add additional query parameters to that URL with the following:
 Here, we're assuming we have an `entry` variable present, and are sending additional content to the provider. This link would now look like:
 
 ```twig
-https://www.facebook.com/sharer/sharer.php?u=https%3A//my-site.test/my-url&text=This+is+amazing!&image=https://...
+https://pinterest.com/pin/create/button?url=https%3A//my-site.test/my-url&description=This+is+amazing%21&media=https%3A//...
 ```
 
 ## Manually Rendering a Share Button

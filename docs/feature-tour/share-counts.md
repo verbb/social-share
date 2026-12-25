@@ -1,5 +1,5 @@
 # Share Counts
-Showing how many times a given URL has been shared on social media can do wonders to boost the reputation of your content. For example, you may have a popular blog post that you know is being shared on Facebook. You can query the Facebook API, with a given URL to see how many times anyone on Facebook has shared that exact URL.
+Showing how many times a given URL has been shared on social media can do wonders to boost the reputation of your content. For example, you may have a popular blog post that you know is being shared on Facebook. You can query the Facebook API with a given URL to see how much engagement that exact URL has had on Facebook.
 
 Share counts are heavily cached to prevent slow page loading, and triggering API's. This is controlled with the `cacheDuration` plugin setting.
 
@@ -28,7 +28,7 @@ You'll also want to fetch the counts for a page. Call `getShares()` with the pro
 {{ craft.socialShare.getShares('facebook', entry.url) }}
 ```
 
-This should return the total number of times the entry has been shared on Facebook (e.g. `54.6K`).
+This should return the entry's total engagement on Facebook (e.g. `54.6K`), which is its shares, reactions and comments added together.
 
 Pass the URL explicitly. Avoid using `craft.app.request.absoluteUrl` when it contains tracking or other visitor-specific query parameters, because providers and Social Share treat each complete URL as a separate count and cache lookup.
 

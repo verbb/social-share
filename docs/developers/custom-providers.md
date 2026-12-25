@@ -70,6 +70,21 @@ Render a share button in any template to check it works. The button should use y
 {{ craft.socialShare.renderShareButton('lobsters', { text: entry.title }) }}
 ```
 
+### Replace a Built-in Provider
+To change how a built-in provider works, extend its class. Your class keeps the same handle, so swap it for the original in the list of types. If you add it to the end of the list instead, Social Share keeps using the original.
+
+```php
+use craft\events\RegisterComponentTypesEvent;
+use modules\sitemodule\MyFacebookProvider;
+use verbb\socialshare\providers\Facebook;
+use verbb\socialshare\services\Providers;
+use yii\base\Event;
+
+Event::on(Providers::class, Providers::EVENT_REGISTER_PROVIDER_TYPES, function(RegisterComponentTypesEvent $event) {
+    $event->types = array_map(fn($type) => $type === Facebook::class ? MyFacebookProvider::class : $type, $event->types);
+});
+```
+
 ## Add Counts
 
 A provider can also report follower counts and share counts. Each needs a static method that opts in, and a method that fetches the number.
@@ -222,7 +237,7 @@ Returns the settings shown when editing the provider in the control panel.
 
 **Returns:** `bool`
 
-Returns whether the provider has the settings it needs, such as API credentials, to fetch counts.
+Returns whether the provider's credentials have been set. The default returns `false`, so override it if your provider has credentials.
 :::
 
 ::: reference

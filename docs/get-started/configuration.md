@@ -16,6 +16,24 @@ All other settings keep their defaults. Add any further settings you want to cha
 
 ## Configuration Options
 
+The control panel covers the plugin name, the sidebar option and provider credentials. The other settings can only be set in the configuration file.
+
+::: reference
+### `pluginName`
+
+**Type:** `string` · **Default:** `'Social Share'`
+
+The plugin's name in the control panel.
+:::
+
+::: reference
+### `hasCpSection`
+
+**Type:** `bool` · **Default:** `false`
+
+Whether to show Social Share in the control panel's main sidebar.
+:::
+
 ::: reference
 ### `enableCache`
 
@@ -158,6 +176,21 @@ return [
                 'clientId' => '$SOCIAL_SHARE_FACEBOOK_CLIENT_ID',
                 'clientSecret' => '$SOCIAL_SHARE_FACEBOOK_CLIENT_SECRET',
             ],
+        ],
+    ],
+];
+```
+
+[Mailchimp](docs:providers/mailchimp) uses an `apiKey` setting and [Envato](docs:providers/envato) uses a `personalToken` setting instead of a client ID and secret.
+
+```php
+return [
+    'providers' => [
+        'mailchimp' => [
+            'apiKey' => '$MAILCHIMP_API_KEY',
+        ],
+        'envato' => [
+            'personalToken' => '$ENVATO_PERSONAL_TOKEN',
         ],
     ],
 ];

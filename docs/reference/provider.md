@@ -62,7 +62,7 @@ The URL to edit the provider’s settings in the control panel.
 
 **Returns:** `bool`
 
-Returns whether the provider has the settings it needs, such as API credentials, to fetch follower or share counts.
+Returns whether the provider's credentials have been set. Providers that don't need any, such as GitHub and YouTube, return `false` even though their counts work, so don't use this to check whether counts are available.
 :::
 
 ::: reference
@@ -98,7 +98,7 @@ Returns the HTML for a [Share Button](docs:reference/share-button) for the provi
 ::: reference
 ### `getButton()`
 
-**Arguments:** `options` (`array`, optional), the [render options](docs:template-guides/rendering-buttons#render-options) such as `url`, `text`, `params` and `theme`.
+**Arguments:** `options` (`array`, optional), the [render options](docs:template-guides/rendering-buttons#render-options) such as `url`, `icon` and `theme`.
 
 **Returns:** `verbb\socialshare\models\Button|null`
 
@@ -108,7 +108,7 @@ Returns a [Button](docs:reference/button) for the provider, without rendering it
 ::: reference
 ### `renderButton()`
 
-**Arguments:** `options` (`array`, optional), the [render options](docs:template-guides/rendering-buttons#render-options) such as `url`, `text`, `params` and `theme`.
+**Arguments:** `options` (`array`, optional), the [render options](docs:template-guides/rendering-buttons#render-options) such as `url`, `icon` and `theme`.
 
 **Returns:** `Twig\Markup|null`
 

@@ -64,6 +64,18 @@ And through render options, we can apply our own attributes on each HTML element
 
 Of course, you can add more than just classes, any HTML attribute goes!
 
+You can also change an element's HTML tag by adding a `tag` key to its attributes. The button is an `<a>` and the other elements are `<span>` by default.
+
+```twig
+{{ craft.socialShare.renderButton('facebook', {
+    url: '...',
+    labelWrapperAttributes: {
+        tag: 'div',
+        class: 'share-btn-label-wrapper',
+    },
+}) }}
+```
+
 ### Custom Icons
 Each button shows its provider's SVG icon. To use your own icon instead, such as a set drawn to match the rest of your site, pass its markup in the `icon` render option. Craft's `svg()` function reads an SVG file and returns its markup, so you can point it at a file in your site's web root.
 

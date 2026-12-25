@@ -10,3 +10,13 @@ Follower counts require credentials from a Twitter developer application with ac
 4. Save the provider.
 
 Your Twitter developer account and access level determine whether follower requests are permitted.
+
+## Twitter or X
+
+There are two providers for this platform. Use the `x` handle for buttons with the X name and icon, or `twitter` for the older Twitter ones.
+
+```twig
+{{ craft.socialShare.renderShareButton('x') }}
+```
+
+Each has its own settings, so to fetch follower counts with the `x` handle, add your credentials to the **X** provider as well.
