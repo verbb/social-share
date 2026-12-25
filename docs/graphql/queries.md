@@ -113,7 +113,7 @@ Returns a list of [`ShareButtonInterface`](docs:graphql/interfaces-types#the-sha
 | `handle` | `[String]` | The handles of the providers to return buttons for. Required. |
 | `url` | `String` | The URL to share. Always pass it, because without it the share link uses the current request’s URL, which is your GraphQL endpoint. |
 | `text` | `String` | The text to share with the URL, for providers that accept it. |
-| `params` | `[String]` | Extra query parameters to include in each share URL. |
+| `params` | `[String]` | Extra query parameters to include in each share URL, each written as `name=value`, such as `["via=verbb"]`. Values are encoded for you. |
 
 ```graphql
 {

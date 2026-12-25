@@ -31,7 +31,7 @@ class ShareButtonArguments extends Arguments
             'params' => [
                 'name' => 'params',
                 'type' => Type::listOf(Type::string()),
-                'description' => 'Provide any other params to be included in the share URL.',
+                'description' => 'Provide any other params to be included in the share URL, each as `name=value`.',
             ],
         ];
     }

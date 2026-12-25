@@ -20,6 +20,7 @@ class ShareButtonResolver extends Resolver
             throw new Exception('You must provide a `handle` argument to query `buttons`.');
         }
 
+        $arguments['params'] = self::_getParams($arguments['params'] ?? []);
         $buttons = [];
 
         foreach ($arguments['handle'] as $handle) {
@@ -37,6 +38,30 @@ class ShareButtonResolver extends Resolver
             throw new Exception('You must provide a `handle` argument to query a `button`.');
         }
 
+        $arguments['params'] = self::_getParams($arguments['params'] ?? []);
+
         return SocialShare::$plugin->getService()->getShareButton($handle, $arguments);
+    }
+
+
+    // Private Methods
+    // =========================================================================
+
+    private static function _getParams(array $values): array
+    {
+        $params = [];
+
+        // GraphQL can't accept a hash with arbitrary keys, so each param is given as `name=value`
+        foreach ($values as $value) {
+            [$name, $param] = array_pad(explode('=', (string)$value, 2), 2, null);
+
+            if ($param === null) {
+                $params[] = $value;
+            } else {
+                $params[$name] = $param;
+            }
+        }
+
+        return $params;
     }
 }

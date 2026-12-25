@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Fixed the GraphQL `params` argument for share buttons losing the name of each parameter. Give each one as `name=value`, such as `via=verbb`.
+
 ## 2.1.1 - 2026-12-19
 
 ### Changed
