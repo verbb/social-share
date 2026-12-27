@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Changed
+- Updated the frontend build toolchain to Vite 8.3.8.
+
 ### Fixed
 - Fixed the GraphQL `params` argument for share buttons losing the name of each parameter. Give each one as `name=value`, such as `via=verbb`.
 - Fixed an error when rendering a button with a `style` string in `buttonAttributes`.
