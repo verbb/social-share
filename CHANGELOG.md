@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Changed
+- Updated the minimum Auth requirement to `2.2.1`.
 - Updated the frontend build toolchain to Vite 8.3.8.
 
 ### Fixed
