@@ -4,7 +4,7 @@
 
 ### Changed
 - Updated the minimum Auth requirement to `2.2.1`.
-- Updated the frontend build toolchain to Vite 8.3.8.
+- Updated the frontend build toolchain to Vite 8.4.6.
 
 ### Fixed
 - Fixed the GraphQL `params` argument for share buttons losing the name of each parameter. Give each one as `name=value`, such as `via=verbb`.
